@@ -1,0 +1,48 @@
+# Virtual environment
+venv/
+
+# MLflow tracking
+mlruns/
+
+# Data - too large for git
+data/raw/
+data/processed/
+
+# Model checkpoints - too large for git
+# results/models
+results/
+results/tables
+logs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# EDA notebook markdown export and generated figures
+notebooks/tfidf_bar_*.png
+notebooks/wordcloud_*.png
+notebooks/*.md
+notebooks/*.pdf
+notebooks/*_files/
+
+# OS
+.DS_Store
+
+# SLURM scripts
+slurm/
+
+# HuggingFace cache
+.cache/
+
+# Environment files with secrets
+.env
+.idea/
+
+# small scripts to generate visualizations for presentation and final paper
+immersion_viz/
+final_paper_viz/

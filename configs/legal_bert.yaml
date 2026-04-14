@@ -1,0 +1,34 @@
+model:
+  name: "nlpaueb/legal-bert-base-uncased"
+  max_length: 512
+
+training:
+  learning_rate: 3.0e-5
+  batch_size: 8
+  gradient_accumulation_steps: 2
+  num_epochs: 3
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  seeds: [42, 123, 456, 789, 1066]
+
+data:
+  dataset: "data/raw/CUAD_v1/CUAD_v1.json"
+  processed_dir: "data/processed"
+  stride: 128
+  train_split: 0.80
+  val_split: 0.10
+  test_split: 0.10
+
+evaluation:
+  primary_metric: "precision_at_80_recall"
+  secondary_metrics: ["aupr", "f1", "exact_match"]
+  statistical_alpha: 0.05
+  bonferroni_correction: true
+
+mlflow:
+  experiment_name: "legal_bert_cuad"
+  # insert path below for mlruns to save
+  # tracking_uri: ""
+
+output:
+  results_dir: "results"
